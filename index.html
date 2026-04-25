@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B y E - Glow Edition 🥺💗💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Recursive:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            --accent-glow: #ff4d94;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --text-color: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            font-family: 'Recursive', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px var(--accent-glow), 0 0 30px var(--accent-glow);
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        #contador-outer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 30px 60px;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(255, 77, 148, 0.3);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        #contador {
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .recuerdos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px var(--accent-glow);
+            border-color: white;
+        }
+
+        .card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: filter 0.3s ease; /* Suaviza el brillo */
+        }
+
+        .card:hover img {
+        filter: brightness(1.1) drop-shadow(0 0 10px var(--accent-glow));
+        }
+
+        .card-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card-text {
+            font-size: 0.9rem;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 10px var(--accent-glow); }
+            50% { text-shadow: 0 0 25px var(--accent-glow), 0 0 40px #ff00ea; }
+            100% { text-shadow: 0 0 10px var(--accent-glow); }
+        }
+
+        .pulsing { animation: pulseGlow 2s infinite; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="glow-text">B y E <span class="pulsing">🥺💗💝</span></h1>
+        <p style="text-shadow: 1px 1px 5px rgba(0,0,0,0.2);">Unidos desde el 01-09-2025</p>
+    </header>
+
+    <section id="contador-outer">
+        <div id="contador" class="pulsing">00d 00h 00m 00s</div>
+        <p style="margin-top:10px; font-size: 0.8rem; letter-spacing: 3px;">TIEMPO DE AMOR INFINITO</p>
+    </section>
+
+    <div class="recuerdos-grid" id="ig-feed">
+        </div>
+
+<script>
+    // 1. Lógica del Contador
+    function actualizarContador() {
+        const fechaInicio = new Date(2025, 8, 1, 0, 0, 0).getTime();
+        const ahora = new Date().getTime();
+        const diferencia = ahora - fechaInicio;
+        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+        const format = n => n.toString().padStart(2, '0');
+        document.getElementById('contador').innerHTML = `${dias}d ${format(horas)}h ${format(minutos)}m ${format(segundos)}s`;
+    }
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    // 2. Jalar fotos de Behold
+    const BEHOLD_URL = 'https://feeds.behold.so/Xrjz7thLqQhqo74y98AI';
+    const feedContainer = document.getElementById('ig-feed');
+
+    async function cargarFotos() {
+    const feedContainer = document.getElementById('ig-feed');
+    const BEHOLD_URL = 'https://feeds.behold.so/Xrjz7thLqQhqo74y98AI';
+
+    try {
+        // Forzamos la carga sin caché
+        const response = await fetch(`${BEHOLD_URL}?t=${new Date().getTime()}`);
+        
+        if (!response.ok) throw new Error('Error 403 o de conexión');
+        
+        const data = await response.json();
+        // El JSON muestra que los posts están directamente en el array o en data.posts
+        const posts = data.posts || data;
+
+        if (posts && posts.length > 0) {
+            feedContainer.innerHTML = ''; 
+
+            posts.forEach(post => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                // Lógica exacta para CAROUSEL_ALBUM según tu JSON
+                let imgUrl = "";
+                if (post.children && post.children.length > 0) {
+                    // Usamos la versión 'large' de la primera foto del carrusel
+                    imgUrl = post.children[0].sizes?.large?.mediaUrl || post.children[0].mediaUrl;
+                } else {
+                    imgUrl = post.sizes?.large?.mediaUrl || post.mediaUrl;
+                }
+
+                if(!imgUrl) return;
+
+                card.innerHTML = `
+                    <a href="${post.permalink}" target="_blank" style="text-decoration:none; color:inherit;">
+                        <img src="${imgUrl}" alt="Recuerdo">
+                        <div class="card-content">
+                            <div class="card-text">${post.caption || "236 días de amor... 🥺💗"}</div>
+                        </div>
+                    </a>
+                `;
+                feedContainer.appendChild(card);
+            });
+        }
+    } catch (error) {
+        console.error('Error detallado:', error);
+        feedContainer.innerHTML = `
+            <div style="text-align:center; padding: 20px;">
+                <p class="glow-text">¡Casi listo! Revisa si diste a "Ahorrar" en Behold. 🥺💝</p>
+            </div>`;
+    }
+}
+
+// Ejecutar al cargar
+window.onload = cargarFotos;
+</script>
+</body>
+</html>
